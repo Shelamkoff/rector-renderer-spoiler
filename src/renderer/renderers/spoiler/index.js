@@ -15,10 +15,10 @@ let spoilerSequence = 0
  * Mirrors editor plugin layout: card with header (toggle + label) + content section.
  *
  * @param {string} classPrefix
- * @param {Record<string, import('../../../shared/localeTypes').LocaleValue>} locale
- * @returns {import('../../runtimeTypes.js').BlockRendererDefinition<import('../../../shared/blockDataTypes.js').SpoilerBlock>}
+ * @param {Record<string, import('@shelamkoff/rector-model/shared/localeTypes.js').LocaleValue>} locale
+ * @returns {import('@shelamkoff/rector-model/renderer/runtimeTypes.js').BlockRendererDefinition<import('@shelamkoff/rector-model/shared/blockDataTypes.js').SpoilerBlock>}
  */
-export function createSpoilerRenderer(classPrefix, /** @type {Record<string, import('../../../shared/localeTypes').LocaleValue>} */ locale) {
+export function createSpoilerRenderer(classPrefix, /** @type {Record<string, import('@shelamkoff/rector-model/shared/localeTypes.js').LocaleValue>} */ locale) {
     const t = (/** @type {string} */ key, /** @type {string} */ fallback) => localeText(locale, key, fallback)
     const p = `${classPrefix}-spoiler`
     /** @type {WeakMap<HTMLElement, () => void>} */
@@ -30,8 +30,8 @@ export function createSpoilerRenderer(classPrefix, /** @type {Record<string, imp
         styles: [styles],
 
         /**
-         * @param {import('../../../shared/blockDataTypes.js').SpoilerBlock} block
-         * @param {import('../../runtimeTypes.js').InlineParser} parseInline
+         * @param {import('@shelamkoff/rector-model/shared/blockDataTypes.js').SpoilerBlock} block
+         * @param {import('@shelamkoff/rector-model/renderer/runtimeTypes.js').InlineParser} parseInline
          * @returns {HTMLElement}
          */
         render(block, parseInline, context = { ownerDocument: globalThis.document }) {
